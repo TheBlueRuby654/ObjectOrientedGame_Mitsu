@@ -8,6 +8,7 @@ public class Player{
   int playerIdleCounter = 0;
   //the players moving animation
   PImage[] playerWalking;
+  int playerWalkingCounter = 0;
   boolean isPlayerWalking;
   boolean isStandingStill;
   boolean isInAir;
@@ -28,31 +29,45 @@ public class Player{
     playerIdle[2] = loadImage("Mitsu3Placeholder.png");
     playerIdle[3] = loadImage("Mitsu2Placeholder.png");
     playerWalking = new PImage[5];
+    playerWalking[0] = loadImage("mitsu1MovementPlaceholder.png");
+    playerWalking[1] = loadImage("mitsu2MovementPlaceholder.png");
+    playerWalking[2] = loadImage("mitsu3MovementPlaceholder.png");
+    playerWalking[3] = loadImage("mitsu4MovementPlaceholder.png");
+    playerWalking[4] = loadImage("mitsu3MovementPlaceholder.png");
   }
   
   void display(){
-    image(playerIdle[playerIdleCounter],playerPos.x, playerPos.y, playerSize.x, playerSize.y);
-    
+    if(isStandingStill){
+      image(playerIdle[playerIdleCounter],playerPos.x, playerPos.y, playerSize.x, playerSize.y);
+    } else if(isPlayerWalking){
+      image(playerWalking[playerWalkingCounter],playerPos.x, playerPos.y, playerSize.x, playerSize.y);
+    }
     /*checks if the player is moving, and if they are, 
     resets the players idle animation and moves to a walking animation
     */
     if(playerVelocity.x != 0 || playerVelocity.y != 0){
       isStandingStill = false;
+      isPlayerWalking = true;
       playerIdleCounter = 0;
     } else{
       isStandingStill = true;
       isInAir = false;
       playerJumpFrame = 0;
       isPlayerJumping = false;
+      isPlayerWalking = false;
     }
     //scrolling through the players Idle andimation 
     if(frameCount % 60 == 0 && isStandingStill){
-
       if(playerIdleCounter == 3){
         playerIdleCounter = 0;
-      }
-      else {
+      } else {
         playerIdleCounter++;
+      }
+    } else if(frameCount % 60 == 0 && isPlayerWalking){
+      if(playerWalkingCounter == 4){
+        playerWalkingCounter = 0;
+      } else {
+        playerWalkingCounter++;
       }
     }
   }
