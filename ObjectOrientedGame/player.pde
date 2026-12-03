@@ -13,12 +13,12 @@ public class Player{
   boolean isInAir;
   float playerOriginalJumpPos;
   float playerJumpFrame = 0;
-  boolean isPlayerFalling = false;
+  boolean isPlayerJumping = false;
   
   Player(){
     playerPos = new PVector(0,200);
     playerVelocity = new PVector(0,0);
-    playerAcceleration = new PVector(0,0);
+    playerAcceleration = new PVector(0,.1);
     playerSize = new PVector(40,80);
     isStandingStill = true;
     isInAir = false;
@@ -43,7 +43,7 @@ public class Player{
       isStandingStill = true;
       isInAir = false;
       playerJumpFrame = 0;
-      isPlayerFalling = false;
+      isPlayerJumping = false;
     }
     //scrolling through the players Idle andimation 
     if(frameCount % 60 == 0 && isStandingStill){
@@ -60,24 +60,8 @@ public class Player{
   
   void jump(){
     if(keyPressed){
-      if(key == ' ' && !isInAir){
-        if(playerJumpFrame == 0){
-          playerOriginalJumpPos = playerPos.y;
-        }
-        //is the player falling yet? if not keep going up
-        if(!isPlayerFalling){
-          playerAcceleration.y += .1;
-        } else{
-          //otherwise, (if they are) go back down!
-          playerAcceleration.y += -.1;
-        }
-        //make the player go
-        playerVelocity.y += playerAcceleration.y;
-        if(playerPos.y < playerOriginalJumpPos - 80){
-          isPlayerFalling = true;
-        }
-        isInAir = true;
-        playerJumpFrame++;
+      if(key == ' '){
+          isPlayerJumping = true;
       }
     }
   }
@@ -94,6 +78,17 @@ public class Player{
         playerPos.x = 0;
       }
     }
+    if(isPlayerJumping){
+       if(playerJumpFrame == 0){
+          playerOriginalJumpPos = playerPos.y;
+          playerVelocity.y = -4.5;
+          playerPos.y -= .1;
+        }
+          println(playerJumpFrame);
+        playerVelocity.y += playerAcceleration.y;
+        playerJumpFrame++;
+    }
+      playerPos.y += playerVelocity.y;
   
   }
 

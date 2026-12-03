@@ -41,7 +41,9 @@ imageMode(CORNER);
   //displaying and moving the player
   mitsu.display();
   moveCheck();
+  mitsu.jump();
   mitsu.move();
+  collision();
 }
 
 void moveCheck(){
@@ -63,8 +65,10 @@ void moveCheck(){
 
 void keyReleased(){
   //handles player velocity upon letting go of a key on the x-axis
-  mitsu.playerVelocity.x = 0;
-  mitsu.isPlayerWalking = false;;
+  if(key == 'a' || key == 'A' || key == 'd' || key == 'D'){
+    mitsu.playerVelocity.x = 0;
+    mitsu.isPlayerWalking = false;
+  }
 }
 
 void collision(){
@@ -72,8 +76,10 @@ void collision(){
     handles the player not phasing through the ground after jumping.
   */
   for(int i = 0; i < ground.length; i++){
-    if(ground[i].blockPos.y > mitsu.playerPos.y + mitsu.playerSize.y){
+    if(ground[i].blockPos.y <= mitsu.playerPos.y + mitsu.playerSize.y){
       mitsu.playerVelocity.y = 0;
+      mitsu.isPlayerJumping = false;
+      mitsu.playerPos.y = ground[i].blockPos.y - mitsu.playerSize.y;
     }
   }
   
