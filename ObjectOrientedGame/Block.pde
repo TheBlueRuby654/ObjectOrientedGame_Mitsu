@@ -10,12 +10,7 @@ public class Block{
   //display
   void display(){
     image(blockImage,blockPos.x, blockPos.y, 40, 40);
-  
   }
-  
-  void collision(){
-  
-  
-  }
+ 
 
 }
