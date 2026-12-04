@@ -37,7 +37,7 @@ public class Player{
   }
   
   void display(){
-    if(isStandingStill){
+    if(isStandingStill || isInAir){
       image(playerIdle[playerIdleCounter],playerPos.x, playerPos.y, playerSize.x, playerSize.y);
     } else if(isPlayerWalking){
       image(playerWalking[playerWalkingCounter],playerPos.x, playerPos.y, playerSize.x, playerSize.y);
@@ -57,13 +57,15 @@ public class Player{
       isPlayerWalking = false;
     }
     //scrolling through the players Idle andimation 
-    if(frameCount % 60 == 0 && isStandingStill){
+    if(frameCount % 60 == 0 && (isStandingStill || isInAir)){
+      //println(isInAir);
       if(playerIdleCounter == 3){
         playerIdleCounter = 0;
       } else {
         playerIdleCounter++;
       }
     } else if(frameCount % 60 == 0 && isPlayerWalking){
+      //println(isInAir);
       if(playerWalkingCounter == 4){
         playerWalkingCounter = 0;
       } else {
@@ -77,6 +79,7 @@ public class Player{
     if(keyPressed){
       if(key == ' '){
           isPlayerJumping = true;
+          isInAir = true;
       }
     }
   }
@@ -99,7 +102,6 @@ public class Player{
           playerVelocity.y = -4.5;
           playerPos.y -= .1;
         }
-          println(playerJumpFrame);
         playerVelocity.y += playerAcceleration.y;
         playerJumpFrame++;
     }
