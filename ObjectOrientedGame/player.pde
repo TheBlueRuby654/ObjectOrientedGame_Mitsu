@@ -37,7 +37,7 @@ public class Player{
   }
   
   void display(){
-    if(isStandingStill || isInAir){
+    if(isStandingStill || (isInAir && !isPlayerWalking)){
       image(playerIdle[playerIdleCounter],playerPos.x, playerPos.y, playerSize.x, playerSize.y);
     } else if(isPlayerWalking){
       image(playerWalking[playerWalkingCounter],playerPos.x, playerPos.y, playerSize.x, playerSize.y);
