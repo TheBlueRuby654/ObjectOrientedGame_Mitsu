@@ -62,6 +62,7 @@ imageMode(CORNER);
   mitsu.move();
   collision();
   nextScreen();
+  fallPlease();
 }
 
 
@@ -102,35 +103,51 @@ void collision(){
       mitsu.playerPos.y = ground[i].blockPos.y - mitsu.playerSize.y;
     }
   }
+  
+  
   for(int i = 0; i < platforms.size(); i++){
     //checks players x position with the platforms
-
-      if(mitsu.playerPos.x + 40 >= platforms.get(i).blockPos.x && mitsu.playerPos.x <= platforms.get(i).blockPos.x + 40){
+    if(mitsu.playerPos.x + 40 > platforms.get(i).blockPos.x + 1 && mitsu.playerPos.x < platforms.get(i).blockPos.x + 40){
         //checks players y position against the blocks
-        if(mitsu.playerPos.y + mitsu.playerSize.y <= platforms.get(i).blockPos.y && mitsu.playerPos.y + mitsu.playerSize.y >= platforms.get(i).blockPos.y - 1){
-  
-          if(platforms.get(i).blockImage == topGround){   
-            mitsu.playerVelocity.y = 0;
-            mitsu.isPlayerJumping = false;
-              mitsu.playerPos.y = platforms.get(i).blockPos.y - mitsu.playerSize.y;
-              println("test");
-        }
-          }else if(mitsu.playerPos.y + mitsu.playerSize.y <= platforms.get(i).blockPos.y + 40 && mitsu.playerPos.y + mitsu.playerSize.y > platforms.get(i).blockPos.y){
-          //checks if player is above the platform in order to land on it.
-          
-          println(mitsu.playerPos.y + mitsu.playerSize.y);
-          println(platforms.get(i).blockPos.y);
+        if(mitsu.playerPos.y + mitsu.playerSize.y >= platforms.get(i).blockPos.y + 1 && mitsu.playerPos.y + mitsu.playerSize.y <= platforms.get(i).blockPos.y + 40){
+          if(mitsu.playerPos.x + 40 < platforms.get(i).blockPos.y + 40){
+               mitsu.playerPos.x = platforms.get(i).blockPos.x - 40;
+          }else{
+               mitsu.playerPos.x = platforms.get(i).blockPos.x + 40;
+          }
 
-            mitsu.playerPos.x = platforms.get(i).blockPos.x - 40;
-          
+        }
+     }
+    if((platforms.get(i).blockPos.y <= mitsu.playerPos.y + mitsu.playerSize.y) && ((mitsu.playerPos.x + mitsu.playerSize.x >= platforms.get(i).blockPos.x) && mitsu.playerPos.x <= platforms.get(i).blockPos.x + 40)){
+      mitsu.playerVelocity.y = 0;
+      mitsu.isPlayerJumping = false;
+    //  mitsu.playerPos.y = platforms.get(i).blockPos.y - mitsu.playerSize.y;
+    }
+  
+  }
+  
+  
+  }
+  
+void fallPlease(){
+  for(int j = 0; j < platforms.size(); j++){
+    if(mitsu.playerPos.y < platforms.get(j).blockPos.y && !(mitsu.playerPos.x + 40 > platforms.get(j).blockPos.x && mitsu.playerPos.x < platforms.get(j).blockPos.x + 40)){
+      //println("here?");
+      for(int i = 0; i < ground.length; i++){
+        if(mitsu.playerPos.y < ground[i].blockPos.y && !(mitsu.playerPos.x + 40 > ground[i].blockPos.x && mitsu.playerPos.x < ground[i].blockPos.x + 40)){
+       //   println(mitsu.playerPos.y < ground[i].blockPos.y);
+      //    print(" begin");
+      //    println(mitsu.playerPos.y);
+     //     println(ground[i].blockPos.y);
+        //  println(!(mitsu.playerPos.x + 40 > ground[i].blockPos.x && mitsu.playerPos.x < ground[i].blockPos.x + 40));
+
+          mitsu.move(1);
+        
         }
       }
-  
+    }
   }
-  
-  
-  }
-  
+}
   
 void nextScreen(){
   //checks to see if player is leaving current screen
@@ -152,6 +169,9 @@ void nextScreen(){
       isOnScreen3 = true;
       isOnScreen2 = false;
       mitsu.playerPos.x = 0;
+      for(int i = platforms.size() - 1; i >= 0; i--){
+        platforms.remove(i);
+      }
       
     }else if(isOnScreen3){
       isOnScreen4 = true;

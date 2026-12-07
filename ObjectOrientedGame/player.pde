@@ -108,5 +108,22 @@ public class Player{
       playerPos.y += playerVelocity.y;
   
   }
+  
+  //this one exists for the sole purpose of allowing me to specify where they start jumping, the jump, or the fall.
+    void move(int isPlayerjump){
+
+      playerJumpFrame = isPlayerjump;
+    if(isPlayerJumping){
+       if(playerJumpFrame == 0){
+          playerOriginalJumpPos = playerPos.y;
+          playerVelocity.y = -4.5;
+          playerPos.y -= .1;
+        }
+        playerVelocity.y += playerAcceleration.y;
+        playerJumpFrame++;
+    }
+      playerPos.y += playerVelocity.y;
+  
+  }
 
 }
