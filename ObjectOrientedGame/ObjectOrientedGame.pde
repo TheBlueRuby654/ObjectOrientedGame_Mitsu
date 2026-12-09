@@ -18,8 +18,8 @@ boolean onAPlatform = false;
 void setup(){
   size(400,400);
   //loading the grass and the dirt images
-  topGround = loadImage("BlockTopPlaceholder.png");
-  bottomGround = loadImage("underGroundPlaceholder.png");
+  topGround = loadImage("BlockTop.jpg");
+  bottomGround = loadImage("underGround.jpg");
   
   //making the top of the ground
   ground = new Block[10];
@@ -62,7 +62,8 @@ imageMode(CORNER);
   mitsu.move();
   collision();
   nextScreen();
-  fallPlease();
+ // fallPlease();
+ falling();
 }
 
 
@@ -107,9 +108,18 @@ void collision(){
   
   for(int i = 0; i < platforms.size(); i++){
     //checks players x position with the platforms
+        if((platforms.get(i).blockPos.y <= mitsu.playerPos.y + mitsu.playerSize.y) && ((mitsu.playerPos.x + mitsu.playerSize.x >= platforms.get(i).blockPos.x) && mitsu.playerPos.x <= platforms.get(i).blockPos.x + 40)){
+      mitsu.playerVelocity.y = 0;
+      mitsu.isPlayerJumping = false;  
+      mitsu.playerPos.y = platforms.get(i).blockPos.y  - mitsu.playerSize.y;
+      
+    //  mitsu.playerPos.y = platforms.get(i).blockPos.y - mitsu.playerSize.y;
+    }
     if(mitsu.playerPos.x + 40 > platforms.get(i).blockPos.x + 1 && mitsu.playerPos.x < platforms.get(i).blockPos.x + 40){
         //checks players y position against the blocks
-        if(mitsu.playerPos.y + mitsu.playerSize.y >= platforms.get(i).blockPos.y + 1 && mitsu.playerPos.y + mitsu.playerSize.y <= platforms.get(i).blockPos.y + 40){
+        if(mitsu.playerPos.y + mitsu.playerSize.y > platforms.get(i).blockPos.y && mitsu.playerPos.y + mitsu.playerSize.y <= platforms.get(i).blockPos.y + 40 && !mitsu.isPlayerJumping){
+          println(mitsu.playerPos.y + mitsu.playerSize.y);
+          println(platforms.get(i).blockPos.y);
           if(mitsu.playerPos.x + 40 < platforms.get(i).blockPos.y + 40){
                mitsu.playerPos.x = platforms.get(i).blockPos.x - 40;
           }else{
@@ -118,35 +128,22 @@ void collision(){
 
         }
      }
-    if((platforms.get(i).blockPos.y <= mitsu.playerPos.y + mitsu.playerSize.y) && ((mitsu.playerPos.x + mitsu.playerSize.x >= platforms.get(i).blockPos.x) && mitsu.playerPos.x <= platforms.get(i).blockPos.x + 40)){
-      mitsu.playerVelocity.y = 0;
-      mitsu.isPlayerJumping = false;
-    //  mitsu.playerPos.y = platforms.get(i).blockPos.y - mitsu.playerSize.y;
-    }
-  
-  }
-  
-  
-  }
-  
-void fallPlease(){
-  for(int j = 0; j < platforms.size(); j++){
-    if(mitsu.playerPos.y < platforms.get(j).blockPos.y && !(mitsu.playerPos.x + 40 > platforms.get(j).blockPos.x && mitsu.playerPos.x < platforms.get(j).blockPos.x + 40)){
-      //println("here?");
-      for(int i = 0; i < ground.length; i++){
-        if(mitsu.playerPos.y < ground[i].blockPos.y && !(mitsu.playerPos.x + 40 > ground[i].blockPos.x && mitsu.playerPos.x < ground[i].blockPos.x + 40)){
-       //   println(mitsu.playerPos.y < ground[i].blockPos.y);
-      //    print(" begin");
-      //    println(mitsu.playerPos.y);
-     //     println(ground[i].blockPos.y);
-        //  println(!(mitsu.playerPos.x + 40 > ground[i].blockPos.x && mitsu.playerPos.x < ground[i].blockPos.x + 40));
 
-          mitsu.move(1);
-        
-        }
-      }
-    }
+  
   }
+  
+  
+  }
+
+
+void falling(){
+
+  if(mitsu.isPlayerJumping == false){
+      //mitsu.playerPos.y += mitsu.playerVelocity.y;
+     // mitsu.playerVelocity.y += mitsu.playerAcceleration.y;
+     mitsu.playerPos.y += 3;
+  }
+
 }
   
 void nextScreen(){
