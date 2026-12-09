@@ -8,12 +8,19 @@ PImage topGround;
 PImage bottomGround;
 PImage platformImg;
 
-boolean isOnScreen1 = true;
+boolean isOnStartScreen = true;
+boolean isOnScreen1 = false;
 boolean isOnScreen2 = false;
 boolean isOnScreen3 = false;
 boolean isOnScreen4 = false;
 boolean isOnBossScreen = false;
 boolean onAPlatform = false;
+
+
+PImage cityBackground;
+PImage cloud1;
+PImage cloud2;
+PImage cloud3;
 
 void setup(){
   size(400,400);
@@ -34,14 +41,19 @@ void setup(){
     }
   }
   mitsu = new Player();
+   cityBackground = loadImage("cityBackground.png");
+   cloud1 = loadImage("cloud1.png");
+   cloud2 = loadImage("cloud2.png");
+   cloud3 = loadImage("cloud3.png");
 }
 
 
 void draw(){
  //displaying the ground
-background(210);
-imageMode(CORNER);
 
+imageMode(CORNER);
+if(!isOnStartScreen){
+  background(210);
   for(int i = 0; i < 10; i+= 1){
     ground[i].display();
   }
@@ -64,6 +76,12 @@ imageMode(CORNER);
   nextScreen();
  // fallPlease();
  falling();
+}
+background(225, 230, 210); 
+
+image(cloud1, (frameCount % (width+ 160))- 200, 10, 200, 200);
+image(cityBackground, 0,0, 400,400);
+image(cloud1, 100, 100, 300, 300);
 }
 
 
