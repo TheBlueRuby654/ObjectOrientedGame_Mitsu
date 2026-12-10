@@ -12,9 +12,9 @@ public class Player{
   boolean isPlayerWalking;
   boolean isStandingStill;
   boolean isInAir;
-  float playerOriginalJumpPos;
   float playerJumpFrame = 0;
   boolean isPlayerJumping = false;
+  int health;
   
   Player(){
     playerPos = new PVector(0,200);
@@ -34,6 +34,7 @@ public class Player{
     playerWalking[2] = loadImage("mitsu3MovementPlaceholder.png");
     playerWalking[3] = loadImage("mitsu4MovementPlaceholder.png");
     playerWalking[4] = loadImage("mitsu3MovementPlaceholder.png");
+    health = 3;
   }
   
   void display(){
@@ -77,9 +78,9 @@ public class Player{
   
   void jump(){
     if(keyPressed){
-      if(key == ' '){
+      if(key == ' ' && isInAir == false){
           isPlayerJumping = true;
-          isInAir = true;
+         // isInAir = true;
       }
     }
   }
@@ -98,7 +99,6 @@ public class Player{
     }
     if(isPlayerJumping){
        if(playerJumpFrame == 0){
-          playerOriginalJumpPos = playerPos.y;
           playerVelocity.y = -4.5;
           playerPos.y -= .1;
         }
@@ -108,22 +108,6 @@ public class Player{
       playerPos.y += playerVelocity.y;
   
   }
-  
-  //this one exists for the sole purpose of allowing me to specify where they start jumping, the jump, or the fall.
-    void move(int isPlayerjump){
 
-      playerJumpFrame = isPlayerjump;
-    if(isPlayerJumping){
-       if(playerJumpFrame == 0){
-          playerOriginalJumpPos = playerPos.y;
-          playerVelocity.y = -4.5;
-          playerPos.y -= .1;
-        }
-        playerVelocity.y += playerAcceleration.y;
-        playerJumpFrame++;
-    }
-      playerPos.y += playerVelocity.y;
-  
-  }
 
 }
