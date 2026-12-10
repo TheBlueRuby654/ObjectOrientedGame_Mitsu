@@ -62,15 +62,17 @@ void draw(){
 
 imageMode(CORNER);
   background(225, 230, 210); 
-  
+  //displaying moving clouds
   image(cloud1, (frameCount % (width + 160)) - 200, 10, 200, 200);
   image(cloud3, ((frameCount * 1.2) % (width + 160)) - 200, -40, 200, 200);
+  //checking which screen the player is on to see where the background should be placed, and if the play button should be displayed
   if(isOnStartScreen){
     image(cityBackground, 0,0, 400,400);
     image(loadImage("PlayButton.png"),100,225,200,180);
   }
   else{
     image(cityBackground, 0,-50, 400,400);
+    // fade out transition for the pit on screen 3
     fill(0,0,0,100);
     noStroke();
     rect(100, 300, 300, 100);
@@ -79,17 +81,18 @@ imageMode(CORNER);
     rect(100, 360, 300, 100);
   }
   image(cloud2, ((frameCount * .5) % (width + 180)) - 210, -100, 200, 200);
-
+//displaying the grass
 if(!isOnStartScreen){
   for(int i = 0; i < 10; i+= 1){
     ground[i].display();
   }
-
+//displaying the rest of the ground
   for(int i = 0; i < 2; i+= 1){
     for(int j = 0; j < 10; j++){
       underGround[i][j].display();
     }
   }
+  //displaying the pillars of platforms
   for(int i = 0; i < platforms.size(); i++){
       platforms.get(i).display();
   }
@@ -102,6 +105,7 @@ if(!isOnStartScreen){
   nextScreen();  
   falling();
   
+  //displaying how much hp the player has
   if(mitsu.health == 3){
     image(fullHeart, 10,10, 50,50);
     image(fullHeart, 60,10, 50,50);
@@ -124,6 +128,7 @@ if(!isOnStartScreen){
   
   }
 }
+// putting you on the deathscreen and taking you away from all other screens
   if(mitsu.health <= 0){
    isOnDeathScreen = true;
    isOnStartScreen = false;
@@ -134,6 +139,7 @@ if(!isOnStartScreen){
    isOnBossScreen = false;
 
   }
+  //displaying the death screen
   if(isOnDeathScreen){
   background(0);
   fill(255);
@@ -143,6 +149,7 @@ if(!isOnStartScreen){
   text("Hit Enter to Restart.", 80,250);
   }
   
+  //resetting the first level in case the player died on screen 3
     if(isOnStartScreen){
       for(int i = platforms.size() - 1; i >= 0; i--){
         platforms.remove(i);
@@ -172,6 +179,7 @@ void keyPressed(){
       mitsu.playerVelocity.x = -2;
       mitsu.isPlayerWalking = true;
     }
+    //moves the player between death and starting the game.
     if(key == ENTER){
       if(isOnStartScreen && !isOnDeathScreen){
         isOnScreen1 = true;
@@ -199,11 +207,11 @@ void collision(){
     handles the player not phasing through the ground after jumping.
     Also handles collision between player and platforms
   */
-    
+   //checks if the player is above the ground or platforms
   if(mitsu.playerPos.y + mitsu.playerSize.y < 280 || overPlatformInAir){
     mitsu.isInAir = true;
   }
-    
+    //the collison to make sure the player does not fall through the floow
   for(int i = 0; i < ground.length; i++){
     if((ground[i].blockPos.y <= mitsu.playerPos.y + mitsu.playerSize.y) && ((mitsu.playerPos.x + mitsu.playerSize.x >= ground[i].blockPos.x) && mitsu.playerPos.x <= ground[i].blockPos.x + 40)){
       if(!(mitsu.playerPos.y + 75 >= ground[i].blockPos.y)){
@@ -215,7 +223,7 @@ void collision(){
   }
   
   for(int i = 0; i < platforms.size(); i++){
-    //checks players x position with the platforms
+    //checks players x position with the platforms y position to see if the player should be above it or not
     if((platforms.get(i).blockPos.y <= mitsu.playerPos.y + mitsu.playerSize.y) && ((mitsu.playerPos.x + mitsu.playerSize.x >= platforms.get(i).blockPos.x + 5) && mitsu.playerPos.x < platforms.get(i).blockPos.x + 35)){
                
       mitsu.playerVelocity.y = 0;
@@ -224,8 +232,8 @@ void collision(){
       mitsu.isInAir = false;
       
       
-    //  mitsu.playerPos.y = platforms.get(i).blockPos.y - mitsu.playerSize.y;
     }
+    //collision for the x axis for platforms
     if(mitsu.playerPos.x + 40 > platforms.get(i).blockPos.x + 1 && mitsu.playerPos.x < platforms.get(i).blockPos.x + 40){
         //checks players y position against the blocks
         if(mitsu.playerPos.y + mitsu.playerSize.y > platforms.get(i).blockPos.y && mitsu.playerPos.y + mitsu.playerSize.y <= platforms.get(i).blockPos.y + 40 && !mitsu.isPlayerJumping){
@@ -238,7 +246,7 @@ void collision(){
 
         }
      }
-     
+     //checking if the player is on a platform or above it
      if(mitsu.playerPos.y + mitsu.playerSize.y < platforms.get(i).blockPos.y && mitsu.playerPos.x + 40 > platforms.get(i).blockPos.x + 1 && mitsu.playerPos.x < platforms.get(i).blockPos.x + 40){
        overPlatformInAir = true;
      }else{
@@ -247,7 +255,8 @@ void collision(){
 
   
   }
-
+  //the most heinous nested if after undertale
+  // checks wich platform is above ground, and finds the closest one to the player that is to the left of them, then moves them there
   if(mitsu.playerPos.y + 40 > 400){
     mitsu.health--;
     float closestPlat = 0;
@@ -274,7 +283,7 @@ void collision(){
   
   }
 
-
+//makes sure the player doesn't float after walking off a platform
 void falling(){
 
   if(mitsu.isPlayerJumping == false){
@@ -284,7 +293,7 @@ void falling(){
   }
 
 }
-  
+//sets up the next screen by resetting the last one and making alterations to the new one.
 void nextScreen(){
   //checks to see if player is leaving current screen
   if(mitsu.playerPos.x >= width){
@@ -359,9 +368,7 @@ void nextScreen(){
 }
 
 void mousePressed(){
-
-  
-    //image(loadImage("PlayButton.png"),100,225,200,180);
+    //the start screen button logic, if the player did not wish to use enter
     if((mouseX >= 100 && mouseX <= 300) && (mouseY > 255 && mouseY < 360)){
       if(isOnStartScreen){
         isOnStartScreen = false;

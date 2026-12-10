@@ -75,7 +75,8 @@ public class Player{
     }
   }
   
-  
+  //checks if the player has hit space, and if they are already in air.
+  // I could not get the player to be unable to jump mid air if they are falling off of something without jumping first.
   void jump(){
     if(keyPressed){
       if(key == ' ' && isInAir == false){
