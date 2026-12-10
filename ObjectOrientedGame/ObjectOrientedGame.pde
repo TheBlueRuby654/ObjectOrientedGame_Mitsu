@@ -56,7 +56,10 @@ imageMode(CORNER);
   
   image(cloud1, (frameCount % (width + 160)) - 200, 10, 200, 200);
   image(cloud3, ((frameCount * 1.2) % (width + 160)) - 200, -40, 200, 200);
-  if(isOnStartScreen){image(cityBackground, 0,0, 400,400);}
+  if(isOnStartScreen){
+    image(cityBackground, 0,0, 400,400);
+    image(loadImage("PlayButton.png"),100,225,200,180);
+  }
   else{image(cityBackground, 0,-50, 400,400);}
   image(cloud2, ((frameCount * .5) % (width + 180)) - 210, -100, 200, 200);
   
@@ -101,6 +104,11 @@ void moveCheck(){
     if(key == 'a' || key == 'A'){
       mitsu.playerVelocity.x = -2;
       mitsu.isPlayerWalking = true;
+    }
+    if(keyCode == ENTER && isOnStartScreen){
+      isOnScreen1 = true;
+      isOnStartScreen = false;
+    
     }
   }
 
@@ -206,6 +214,20 @@ void nextScreen(){
     }
   
   }
+
+
+}
+
+void mousePressed(){
+
+  
+    //image(loadImage("PlayButton.png"),100,225,200,180);
+    if((mouseX >= 100 && mouseX <= 300) && (mouseY > 255 && mouseY < 360)){
+      if(isOnStartScreen){
+        isOnStartScreen = false;
+        isOnScreen1 = true;
+      }
+    }
 
 
 }

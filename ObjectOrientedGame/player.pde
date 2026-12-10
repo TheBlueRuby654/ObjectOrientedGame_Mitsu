@@ -57,7 +57,7 @@ public class Player{
       isPlayerWalking = false;
     }
     //scrolling through the players Idle andimation 
-    if(frameCount % 60 == 0 && (isStandingStill || isInAir)){
+    if(frameCount % 60 == 0 && (isStandingStill)){
       //println(isInAir);
       if(playerIdleCounter == 3){
         playerIdleCounter = 0;
