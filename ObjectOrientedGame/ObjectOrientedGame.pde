@@ -52,8 +52,15 @@ void draw(){
  //displaying the ground
 
 imageMode(CORNER);
+  background(225, 230, 210); 
+  
+  image(cloud1, (frameCount % (width + 160)) - 200, 10, 200, 200);
+  image(cloud3, ((frameCount * 1.2) % (width + 160)) - 200, -40, 200, 200);
+  if(isOnStartScreen){image(cityBackground, 0,0, 400,400);}
+  else{image(cityBackground, 0,-50, 400,400);}
+  image(cloud2, ((frameCount * .5) % (width + 180)) - 210, -100, 200, 200);
+  
 if(!isOnStartScreen){
-  background(210);
   for(int i = 0; i < 10; i+= 1){
     ground[i].display();
   }
@@ -77,11 +84,8 @@ if(!isOnStartScreen){
  // fallPlease();
  falling();
 }
-background(225, 230, 210); 
 
-image(cloud1, (frameCount % (width+ 160))- 200, 10, 200, 200);
-image(cityBackground, 0,0, 400,400);
-image(cloud1, 100, 100, 300, 300);
+
 }
 
 
@@ -126,7 +130,8 @@ void collision(){
   
   for(int i = 0; i < platforms.size(); i++){
     //checks players x position with the platforms
-        if((platforms.get(i).blockPos.y <= mitsu.playerPos.y + mitsu.playerSize.y) && ((mitsu.playerPos.x + mitsu.playerSize.x >= platforms.get(i).blockPos.x) && mitsu.playerPos.x <= platforms.get(i).blockPos.x + 40)){
+    if((platforms.get(i).blockPos.y <= mitsu.playerPos.y + mitsu.playerSize.y) && ((mitsu.playerPos.x + mitsu.playerSize.x >= platforms.get(i).blockPos.x + 5) && mitsu.playerPos.x < platforms.get(i).blockPos.x + 35)){
+               
       mitsu.playerVelocity.y = 0;
       mitsu.isPlayerJumping = false;  
       mitsu.playerPos.y = platforms.get(i).blockPos.y  - mitsu.playerSize.y;
@@ -136,11 +141,12 @@ void collision(){
     if(mitsu.playerPos.x + 40 > platforms.get(i).blockPos.x + 1 && mitsu.playerPos.x < platforms.get(i).blockPos.x + 40){
         //checks players y position against the blocks
         if(mitsu.playerPos.y + mitsu.playerSize.y > platforms.get(i).blockPos.y && mitsu.playerPos.y + mitsu.playerSize.y <= platforms.get(i).blockPos.y + 40 && !mitsu.isPlayerJumping){
-          println(mitsu.playerPos.y + mitsu.playerSize.y);
-          println(platforms.get(i).blockPos.y);
-          if(mitsu.playerPos.x + 40 < platforms.get(i).blockPos.y + 40){
+
+          if(mitsu.playerPos.x + 40 < platforms.get(i).blockPos.x + 40){
                mitsu.playerPos.x = platforms.get(i).blockPos.x - 40;
-          }else{
+          }else if(mitsu.playerPos.x + 40 > platforms.get(i).blockPos.x + 5){
+                 println(mitsu.playerPos.x);
+                     println(platforms.get(i).blockPos.x);
                mitsu.playerPos.x = platforms.get(i).blockPos.x + 40;
           }
 
@@ -194,7 +200,7 @@ void nextScreen(){
       mitsu.playerPos.x = 0;
       
     }else if(isOnScreen4){
-      isOnBossScreen = true;
+      isOnStartScreen = true;
       isOnScreen4 = false;
       mitsu.playerPos.x = 0;
     }
