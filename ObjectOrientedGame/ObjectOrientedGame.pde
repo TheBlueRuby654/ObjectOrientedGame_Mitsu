@@ -138,21 +138,22 @@ if(!isOnStartScreen){
   background(0);
   fill(255);
   textSize(20);
-  text("You Died.", 160,150);
-  text("Hit Enter to Restart.", 120,250);
+  textFont(createFont("Minecraftia-Regular.ttf", 20));
+  text("You Died.", 150,150);
+  text("Hit Enter to Restart.", 80,250);
   }
   
-      if(isOnStartScreen){
-            for(int i = platforms.size() - 1; i >= 0; i--){
+    if(isOnStartScreen){
+      for(int i = platforms.size() - 1; i >= 0; i--){
         platforms.remove(i);
       }
-      
-      ground[4] = new Block(40 * 4,280,topGround);
-      ground[5] = new Block(40 * 5,280,topGround);
-      underGround[0][4] = new Block(40 * 4,320,bottomGround);
-      underGround[0][5] = new Block(40 * 5,320,bottomGround);
-      underGround[1][4] = new Block(40 * 4,360,bottomGround);
-      underGround[1][5] = new Block(40 * 5,360,bottomGround);
+        
+        ground[4] = new Block(40 * 4,280,topGround);
+        ground[5] = new Block(40 * 5,280,topGround);
+        underGround[0][4] = new Block(40 * 4,320,bottomGround);
+        underGround[0][5] = new Block(40 * 5,320,bottomGround);
+        underGround[1][4] = new Block(40 * 4,360,bottomGround);
+        underGround[1][5] = new Block(40 * 5,360,bottomGround);
     }
   
 }
@@ -249,8 +250,24 @@ void collision(){
 
   if(mitsu.playerPos.y + 40 > 400){
     mitsu.health--;
+    float closestPlat = 0;
+    for(int i = 0; i < platforms.size(); i++){
+      if(!(platforms.size() == i + 1)){
+        if(platforms.get(i).blockImage == topGround && platforms.get(i + 1).blockImage == topGround){
+          if(platforms.get(i).blockPos.x < mitsu.playerPos.x){
+            if(platforms.get(i+1).blockPos.x < mitsu.playerPos.x){
+              if(platforms.get(i+1).blockPos.x > platforms.get(i).blockPos.x){
+                closestPlat = i;
+              }else{
+                closestPlat = i + 1;
+              }
+            }
+          }
+        }
+      }
+    }
     mitsu.playerPos.y = 200;
-    mitsu.playerPos.x -= 40;
+    mitsu.playerPos.x = platforms.get(int(closestPlat)).blockPos.x;
   }
   
   
